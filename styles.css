@@ -862,3 +862,109 @@ a { color: inherit; }
     }
     .reveal { opacity: 1; transform: none; }
 }
+
+/* ============================ ABOUT REDESIGN ============================ */
+
+.about-content {
+    max-width: 950px;
+    margin: 0 auto;
+}
+
+.about-intro {
+    max-width: 850px;
+    margin-bottom: 45px;
+}
+
+.about-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    color: var(--cyan);
+    margin-bottom: 18px;
+    font-weight: 700;
+}
+
+.about-intro h3 {
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    line-height: 1.2;
+    margin-bottom: 25px;
+    max-width: 750px;
+}
+
+.about-intro p {
+    font-size: 1.08rem;
+    line-height: 1.9;
+    color: var(--muted);
+    margin-bottom: 18px;
+}
+
+.about-intro strong {
+    color: var(--text);
+}
+
+.about-intro a {
+    color: var(--cyan);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.about-intro a:hover {
+    text-decoration: underline;
+}
+
+.about-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.about-stat-card {
+    padding: 28px 24px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--card);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.about-stat-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--cyan);
+}
+
+.about-stat-card .stat-number {
+    display: block;
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.about-stat-card .stat-title {
+    display: block;
+    color: var(--text);
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.about-stat-card .stat-description {
+    display: block;
+    color: var(--muted);
+    font-size: 0.88rem;
+    line-height: 1.6;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .about-stats {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .about-stat-card {
+        padding: 22px;
+    }
+
+    .about-intro {
+        margin-bottom: 30px;
+    }
+}
+
