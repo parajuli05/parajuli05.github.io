@@ -1,5 +1,5 @@
 /* =========================================================================
-   Prabhas Parajuli — Data Science Portfolio
+   Prabhas Parajuli | Data Science Portfolio
    Theme: dark, modern "AI / data" aesthetic inspired by nepfinitytechnologies.com
    Stack: plain HTML + CSS + JS (no frameworks, no external deps beyond Inter)
    ========================================================================= */
@@ -572,7 +572,7 @@ a { color: inherit; }
 .chip:hover { color: var(--text); border-color: var(--cyan); transform: translateY(-3px); }
 
 /* =========================================================================
-   WORKFLOW TIMELINE (numbered — genuinely sequential)
+   WORKFLOW TIMELINE (numbered, genuinely sequential)
    ========================================================================= */
 .workflow { max-width: 900px; margin: 0 auto; position: relative; }
 .workflow::before {

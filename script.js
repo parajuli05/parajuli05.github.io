@@ -1,5 +1,5 @@
 /* =========================================================================
-   Prabhas Parajuli — Data Science Portfolio
+   Prabhas Parajuli | Data Science Portfolio
    Shared interactions (vanilla JS, no dependencies)
    ========================================================================= */
 
@@ -118,21 +118,36 @@ function sendToWhatsApp(event) {
     const form  = event.target;
     const name  = form.querySelector('#name').value.trim();
     const email = form.querySelector('#email').value.trim();
+    const phone = form.querySelector('#phone').value.trim();
     const msg   = form.querySelector('#message').value.trim();
 
-    if (!name || !email || !msg) {
+    if (!name || !email || !phone || !msg) {
         alert('Please fill in all fields');
         return;
     }
 
-    const whatsappNumber = '9745619170'; // Prabhas — unchanged from original site
+    if (!/^[0-9]{10}$/.test(phone)) {
+        alert('Please enter a valid 10-digit phone number (e.g. 98XXXXXXXX)');
+        form.querySelector('#phone').focus();
+        return;
+    }
+
+    const whatsappNumber = '9745619170'; // Prabhas (unchanged from original site)
 
     const text =
         `*New message from portfolio*%0A%0A` +
         `*Name:* ${encodeURIComponent(name)}%0A` +
-        `*Email:* ${encodeURIComponent(email)}%0A%0A` +
+        `*Email:* ${encodeURIComponent(email)}%0A` +
+        `*Phone:* ${encodeURIComponent(phone)}%0A%0A` +
         `*Message:*%0A${encodeURIComponent(msg)}`;
 
     window.open(`https://wa.me/${whatsappNumber}?text=${text}`, '_blank');
     form.reset();
+}
+
+const phoneInput = document.getElementById('phone');
+if (phoneInput) {
+    phoneInput.addEventListener('input', () => {
+        phoneInput.value = phoneInput.value.replace(/\D/g, '').slice(0, 10);
+    });
 }
